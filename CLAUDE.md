@@ -1,5 +1,3 @@
----
-
 # Toolchain: Bun for development, Node for the product
 
 - Develop with Bun: `bun install`, `bun test`, `bun run <script>`.
@@ -9,7 +7,7 @@
 
 # Project contracts (deps-finder)
 
-This is a CLI dependency analyzer. The codebase follows a strict functional style backed by [`effect`](https://effect.website) (v4, pinned RC). New code MUST follow these contracts — they are enforced by review, not the type system.
+This is a CLI dependency analyzer. The codebase follows a strict functional style backed by [`effect`](https://effect.website) (v4, exact pin). New code MUST follow these contracts — they are enforced by review, not the type system.
 
 ## C1. Errors are values, never thrown
 
@@ -28,7 +26,7 @@ This is a CLI dependency analyzer. The codebase follows a strict functional styl
 
 - Arrow-function `const` exports. **No `class` declarations** in `src/` — this is why errors use `Data.taggedEnum` rather than `Data.TaggedError`.
 - Compose with `pipe(...)` from `effect`; reach for `Array`, `Option`, `Result`, `Record` before reimplementing helpers.
-- Inputs are `ReadonlyArray<T>` / `readonly` shapes; produce new values rather than mutating. The one sanctioned exception is collecting inside oxc's `Visitor` in [src/parsers/import-parser.ts](src/parsers/import-parser.ts), kept for a measured 4.5× speedup and confined to one function.
+- Inputs are `ReadonlyArray<T>` / `readonly` shapes; produce new values rather than mutating. The one sanctioned exception is `collectVisiting` in [src/parsers/import-parser.ts](src/parsers/import-parser.ts): it collects by mutation and keeps its own stack, because a recursive walk overflows on deeply nested input and a pure fold is several times slower. Keep mutation confined to that function.
 
 ## C4. Tests are co-located, use `bun:test`
 

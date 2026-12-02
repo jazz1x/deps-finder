@@ -6,8 +6,8 @@ Only the latest minor version on the `main` branch receives security fixes. Ther
 
 | Version | Supported |
 |---------|-----------|
-| 0.5.x   | ✅ |
-| < 0.5   | ❌ |
+| 1.0.x   | ✅ |
+| < 1.0   | ❌ |
 
 ## Reporting a vulnerability
 
