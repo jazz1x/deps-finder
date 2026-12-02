@@ -27,7 +27,7 @@
     "bin"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.19"
   },
   "keywords": [
     "dependency",
@@ -50,23 +50,23 @@
     "url": "https://github.com/jazz1x/deps-finder/issues"
   },
   "devDependencies": {
-    "@oxc-project/types": "^0.151.0",
-    "@types/bun": "^1.4.2",
+    "@oxc-project/types": "^0.161.0",
+    "@types/bun": "^1.4.5",
     "@types/postcss-less": "^4.0.7",
     "husky": "^9.1.7",
-    "oxfmt": "^0.70.0",
-    "oxlint": "^1.85.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@effect/platform-node": "4.0.0",
-    "effect": "4.0.0",
-    "ignore": "^7.0.10",
+    "@effect/platform-node": "4.1.7",
+    "effect": "4.1.7",
+    "ignore": "^7.0.17",
     "jsonc-parser": "^3.3.1",
-    "minimatch": "^10.2.6",
-    "oxc-parser": "^0.151.0",
-    "postcss": "^8.5.28",
-    "postcss-less": "^6.0.0",
+    "minimatch": "^11.0.10",
+    "oxc-parser": "^0.161.0",
+    "postcss": "^8.5.34",
+    "postcss-less": "^8.1.0",
     "postcss-scss": "^4.0.9",
     "yaml": "^2.9.1"
   }

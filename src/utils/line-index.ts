@@ -6,12 +6,8 @@ export const buildLineStarts = (content: string): ReadonlyArray<number> =>
     1,
   );
 
-const upperBound = (
-  sorted: ReadonlyArray<number>,
-  value: number,
-  lo: number,
-  hi: number,
-): number => (lo === hi ? lo : narrow(sorted, value, lo, hi, (lo + hi) >>> 1));
+const upperBound = (sorted: ReadonlyArray<number>, value: number, lo: number, hi: number): number =>
+  lo === hi ? lo : narrow(sorted, value, lo, hi, (lo + hi) >>> 1);
 
 const narrow = (
   sorted: ReadonlyArray<number>,
