@@ -3,7 +3,7 @@
 # Toolchain: Bun for development, Node for the product
 
 - Develop with Bun: `bun install`, `bun test`, `bun run <script>`.
-- The published CLI runs on Node ≥ 22.12 (`bin/cli.js` → `dist/`, exercised by `src/cli.e2e.test.ts`). Code under `src/` (except tests) must not use `Bun.*` or `bun:*` APIs.
+- The published CLI runs on Node, at the minimum set by `engines.node` in `package.json` (`bin/cli.js` → `dist/`, exercised by `src/cli.e2e.test.ts`). Code under `src/` (except tests) must not use `Bun.*` or `bun:*` APIs.
 
 ---
 

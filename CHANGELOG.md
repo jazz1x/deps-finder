@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Minimum Node.js is now `>=22.19`** (required by `@effect/platform-node` 4.1).
+- Dependencies updated: `effect` and `@effect/platform-node` 4.1.7, `minimatch` 11, `postcss-less` 8, `oxc-parser` 0.161, `postcss` 8.5.34, `ignore` 7.0.17.
+
+### Security
+
+- Pulls in fixes for 12 advisories (6 high, 6 moderate) in `minimatch`, `undici` and `ws` (through `@effect/platform-node`), and `source-map-js` (through `postcss`). `bun audit` now reports none.
+
 ## [1.0.1] - 2026-10-01
 
 ### Fixed
