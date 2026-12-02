@@ -23,23 +23,13 @@ Requires Node.js ≥ 22.19 (use `.nvmrc`) and [Bun](https://bun.sh).
 | `bun run lint`        | oxlint over `src/` (`.oxlintrc.json`) |
 | `bun run format`      | oxfmt `src/` (writes, `.oxfmtrc.json`) |
 | `bun run validate`    | typecheck + lint + format check + tests (the canonical gate) |
-| `bun run bench`       | Run the parser micro-benchmark |
 | `bun run build`       | Emit `dist/` via `tsc -p tsconfig.build.json` |
 
 Typecheck and emit both use `tsc` from `typescript@7`, the Go-based native compiler. It is a devDependency only: deps-finder parses imports itself and never loads the TypeScript API at runtime.
 
 ## Project conventions
 
-The project follows strict contracts. Read [CLAUDE.md](CLAUDE.md) `Project contracts` (C1–C6) before adding code:
-
-- Errors are values (`Result.Result<T, E>` from `effect`); no throws.
-- Branching on unions is exhaustive (`Match.exhaustive` or `Data.taggedEnum`'s `$match`).
-- Functional style only (arrow `const` exports; no `class`).
-- Tests are co-located (`foo.ts` ↔ `foo.test.ts`) using `bun:test`.
-- No speculative exports — if nothing in `src/` uses it today, do not add it.
-- ESM with explicit `.js` suffixes on relative imports.
-
-User-facing strings live in [src/constants/messages.ts](src/constants/messages.ts).
+The project follows strict contracts, enforced in review. Read the `Project contracts` (C1–C6) in [CLAUDE.md](CLAUDE.md) before adding code.
 
 ## Pull requests
 
@@ -53,7 +43,7 @@ User-facing strings live in [src/constants/messages.ts](src/constants/messages.t
 
 Open a [GitHub issue](https://github.com/jazz1x/deps-finder/issues) with:
 
-- The version (`deps-finder --help` shows nothing useful here — please paste `npm ls deps-finder` output).
+- The version (`deps-finder --version`).
 - The minimal `package.json` and source layout that reproduces the problem.
 - The actual output vs. what you expected.
 - For false positives, the package name and how it is actually used (dynamic `require`, virtual module, etc.).
