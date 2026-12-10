@@ -5,7 +5,7 @@ on:
 
 permissions:
   contents: write   # required to create a GitHub Release
-  id-token: write   # required for npm provenance
+  id-token: write   # required for npm trusted publishing (OIDC) and its provenance
 
 jobs:
   publish:
@@ -15,7 +15,7 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24   # bundles npm 11, which trusted publishing needs
           registry-url: https://registry.npmjs.org
       - name: Verify tag matches package.json#version + classify release
         id: meta
@@ -44,9 +44,9 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run validate
       - run: bun run build
-      - run: npm publish --provenance --access public --tag ${{ steps.meta.outputs.npm-tag }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # Trusted publishing: npm trades this job's OIDC token (id-token: write) for a publish
+      # credential, so no NPM_TOKEN to expire, and adds provenance itself. Needs npm >= 11.5.1.
+      - run: npm publish --access public --tag ${{ steps.meta.outputs.npm-tag }}
       - name: Create GitHub Release with auto-generated notes
         uses: softprops/action-gh-release@v3
         with:
