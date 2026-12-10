@@ -5,7 +5,7 @@ description: Releases deps-finder to npm and GitHub. Use when cutting a version,
 
 # Releasing deps-finder
 
-A release is a tag on `main`. Pushing the tag runs `.github/workflows/release.yml`, which checks the tag against `package.json`, validates, builds, publishes to npm, and creates the GitHub Release. Each step below is here because skipping it cost a release before.
+A release is a tag on `main`. Pushing the tag runs `.github/workflows/release.yml`, which checks the tag against `package.json`, validates, builds, publishes to npm, and creates the GitHub Release. Steps 1–3 and 5 are here because skipping them cost a release before; step 4 checks what CI cannot.
 
 1. **Release PR first.** Bump `version` in `package.json`, add the `CHANGELOG.md` section, and move `SECURITY.md`'s supported line on a minor or major bump. The tag must name a commit already on `main`, so the PR merges before the tag exists.
 2. **Tag the merged commit and push only the tag.** The workflow stops on a tag that differs from `package.json#version`. On the first release after the one-time setup below, ask the owner whether that setup is done before pushing the tag: without it the publish fails.
@@ -22,3 +22,5 @@ A release is a tag on `main`. Pushing the tag runs `.github/workflows/release.ym
 ## One-time setup (owner)
 
 Trusted publishing needs a trusted publisher on npmjs.com for this package (user, repository, workflow file `release.yml`). After one release has gone through it, the `NPM_TOKEN` repository secret is no longer read and can be deleted, and the package's publishing access can disallow tokens.
+
+GitHub disables scheduled workflows in a public repository after 60 days without repository activity, so the weekly Fresh install run stops in exactly the quiet stretch it watches. When the Actions tab shows it disabled, enable it again (`gh workflow enable fresh-install.yml`).
