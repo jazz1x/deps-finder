@@ -1,0 +1,40 @@
+name: Fresh install
+# CI installs from bun.lock. This installs the published release the way a user does, with no
+# lockfile, so a dependency that ships a breaking range shows up here (as it did for 1.0.1).
+on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/fresh-install.yml']
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22.19', 24]
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install the latest release with no lockfile
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir app && cd app
+          npm init -y > /dev/null
+          npm install --no-package-lock deps-finder@latest
+      - name: Report the one unused dependency
+        working-directory: ${{ runner.temp }}/app
+        run: |
+          npx deps-finder --version
+          # deps-finder is the only dependency and nothing imports it: exit 1, reported unused.
+          # The report goes outside the project: the scan reads every .json at the project root.
+          set +e
+          npx deps-finder --json > ../report.json
+          code=$?
+          set -e
+          cat ../report.json
+          test "$code" -eq 1
+          node -e 'const r = require("../report.json"); if (JSON.stringify(r.unused) !== "[\"deps-finder\"]") process.exit(1)'

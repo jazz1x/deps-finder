@@ -14,7 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [22, 24]
+        # '22.19' is the engines.node floor; a bare 22 resolves to the newest 22.x and never tests it.
+        node: ['22.19', 22, 24]
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
