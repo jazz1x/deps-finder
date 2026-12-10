@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/deps-finder.svg)](https://www.npmjs.com/package/deps-finder)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node ≥22.19](https://img.shields.io/badge/node-%E2%89%A522.19-brightgreen.svg)](https://nodejs.org)
-[![Bun](https://img.shields.io/badge/runtime-bun-black.svg)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/dev-bun-black.svg)](https://bun.sh)
 [![CI](https://github.com/jazz1x/deps-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/jazz1x/deps-finder/actions/workflows/ci.yml)
 
 deps-finder는 `package.json`을 읽고 프로젝트의 소스 파일을 순회하면서, 선언되어 있지만 어떤 소스 파일도 import하지 않는 패키지와, 코드에서 실제로 import하지만 잘못된 섹션에 들어 있는 패키지를 알려줍니다. 전부 로컬에서만 동작하며, 외부로 데이터를 보내지 않습니다. 또한 `peerDependencies`는 기본적으로 소비자(consumer)와의 계약으로 취급합니다 — `typescript`처럼 라이브러리 자체가 의도적으로 import하지 않는 진짜 peer가 흔하기 때문입니다. 고아 peer 탐지가 필요하면 `--check-peer`로 옵트인하세요.
@@ -120,6 +120,7 @@ deps-finder [options] [<root>]
 | `0` | 이슈 없음 |
 | `1` | 이슈 발견 |
 | `2` | 실행 실패 (잘못된 플래그, `package.json` 없음·손상, unused를 가려야 하는데 의존성이 설치되지 않았거나 Yarn Plug'n'Play로 설치됨, 리포트를 쓰지 못함) |
+| `130`, `143` | 신호로 중단됨 (Ctrl+C, `SIGTERM`) |
 
 ---
 

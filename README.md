@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/deps-finder.svg)](https://www.npmjs.com/package/deps-finder)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Node ≥22.19](https://img.shields.io/badge/node-%E2%89%A522.19-brightgreen.svg)](https://nodejs.org)
-[![Bun](https://img.shields.io/badge/runtime-bun-black.svg)](https://bun.sh)
+[![Bun](https://img.shields.io/badge/dev-bun-black.svg)](https://bun.sh)
 [![CI](https://github.com/jazz1x/deps-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/jazz1x/deps-finder/actions/workflows/ci.yml)
 
 deps-finder reads your `package.json`, walks the project's source files, and tells you which declared packages no source file actually imports — and which packages your code does import that live in the wrong section. It runs entirely on your machine, never phones home, and treats `peerDependencies` as a consumer contract by default (since real peers like `typescript` are intentionally never imported by the library itself). Opt in with `--check-peer` when you want orphan-peer detection.
@@ -119,6 +119,7 @@ Unknown flags and flags missing their value are errors, not warnings.
 | `0` | No issues |
 | `1` | Issues found |
 | `2` | The run failed (bad flags, missing or malformed `package.json`, dependencies not installed, or installed with Yarn Plug'n'Play, when unused must be decided, a report that could not be written) |
+| `130`, `143` | The run was stopped by a signal (Ctrl+C, `SIGTERM`) |
 
 ---
 

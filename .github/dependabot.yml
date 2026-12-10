@@ -11,8 +11,9 @@ updates:
       - dependencies
       - github-actions
 
-  # Keep npm dependencies current (groups patch + minor to reduce PR noise)
-  - package-ecosystem: npm
+  # Keep npm dependencies current (groups patch + minor to reduce PR noise).
+  # The lockfile is bun.lock, which the npm ecosystem refuses. Dependabot has no security updates for bun.
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
